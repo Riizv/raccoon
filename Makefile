@@ -51,10 +51,10 @@ clean:
 -include $(DEPS)
 
 check-lib:
-    @if [ -d "$(IMGUI_DIR)" ]; then \
-        echo "Library $(IMGUI_DIR) is present."; \
-    else \
-        echo "Library $(IMGUI_DIR) isn't present - cloning from git..."; \
-        mkdir -p "$(LIB_DIR)"; \
-        git clone "$(IMGUI_URL)" "$(IMGUI_DIR)"; \
-    fi
+	@if [ -d "$(IMGUI_DIR)" ]; then \
+		echo "Library $(IMGUI_DIR) is present."; \
+	else \
+		echo "Library $(IMGUI_DIR) isn't present - cloning from git..."; \
+		mkdir -p "$(LIB_DIR)"; \
+		git clone "$(IMGUI_URL)" "$(IMGUI_DIR)"; \
+	fi
