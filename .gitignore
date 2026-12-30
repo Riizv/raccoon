@@ -13,6 +13,7 @@ imgui*.ini
 *.a
 *.obj
 *.exe
+*.cache
 
 ## Libraries
 lib/*/
