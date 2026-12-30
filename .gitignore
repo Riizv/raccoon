@@ -1,0 +1,18 @@
+## Misc artifacts
+.DS_Store
+.vscode
+
+## Dear ImGui artifacts
+imgui.ini
+imgui*.ini
+
+## General build artifacts
+*.out
+*.o
+*.so*
+*.a
+*.obj
+*.exe
+
+## Libraries
+lib/*/
