@@ -10,18 +10,14 @@
 int main()
 {
 
-
-
+    // SDL Section
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD))
     {
         printf("Error: SDL_Init(): %s\n", SDL_GetError());
         return 1;
     }
 
-    std::cout << "Builded with: " << ImGui::GetVersion() << std::endl;
-
-
-	 // Create window with SDL_Renderer graphics context
+	// Create window with SDL_Renderer graphics context
     float main_scale = SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
     SDL_WindowFlags window_flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY;
     SDL_Window* window = SDL_CreateWindow("Raccoon Library View", (int)(1280 * main_scale), (int)(800 * main_scale), window_flags);
@@ -49,8 +45,8 @@ int main()
 
     // Setup Dear ImGui style
     ImGuiStyle& style = ImGui::GetStyle();
-    //ImGui::StyleColorsDark();
-    ImGui::StyleColorsLight();
+    ImGui::StyleColorsDark();
+    // ImGui::StyleColorsLight();
     style.FontSizeBase = 16.0f;           // Default to 13.0f when unspecified, which allows crisp legacy font for non-4K screens.
     style.FrameRounding = 3.0f;
     style.GrabRounding = 3.0f;
@@ -84,6 +80,8 @@ int main()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
+    static bool fixed_position = true;
+
 
     // Main loop
     bool done = false;
@@ -142,8 +140,6 @@ int main()
             ImGui::SliderFloat("float", &f, 0.0f, 1.0f);            // Edit 1 float using a slider from 0.0f to 1.0f
             ImGui::ColorEdit3("clear color", (float*)&clear_color); // Edit 3 floats representing a color
 
-            // ImGui::PlotHistogram("Wykres", float (*values_getter)(void *, int), void *data, int values_count);
-
             if (ImGui::Button("Button"))                            // Buttons return true when clicked (most widgets return true when edited/activated)
                 counter++;
             ImGui::SameLine();
@@ -153,6 +149,19 @@ int main()
             ImGui::End();
         }
 
+        // Windows Settings
+        {
+            if(fixed_position){
+                ImGui::SetNextWindowPos(ImVec2(515,15),0,ImVec2(0,0));
+            }
+            ImGui::Begin("Windows Settings");
+            ImGui::Checkbox("Fixed Position", &fixed_position);
+            ImGui::End();
+
+        }
+
+
+
         // File View
         {
 
@@ -160,16 +169,25 @@ int main()
             std::size_t g_file_count = 0;
             std::unique_ptr<std::string[]> g_files;
 
+
             // Skanowanie raz, np. na starcie aplikacji:
             try {
                 g_files = scan_file_names(".", g_file_count);
-                std::cout << "Robi sie \n";
             } catch (const std::filesystem::filesystem_error&) {
                 g_file_count = 0;
             }
 
+            if(fixed_position){
+                ImGui::SetNextWindowPos(ImVec2(15,15),0,ImVec2(0,0));
+            }
+
 
             ImGui::Begin("File View");
+
+
+
+            ImVec2 p = ImGui::GetWindowPos();
+            ImGui::Text("window pos %.1f %.1f", p.x, p.y);
 
             if (ImGui::Button("Odswiez")) {
                 try {
