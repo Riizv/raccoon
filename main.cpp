@@ -80,7 +80,7 @@ int main()
     bool show_demo_window = true;
     bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
-    static bool fixed_position = true;
+    static bool fixed_position = true; // "global" variable to keep windows stay in position
 
 
     // Main loop
@@ -177,6 +177,7 @@ int main()
                 g_file_count = 0;
             }
 
+            // this part is used for setting postion of window and keep until global variable fixed_position is changed
             if(fixed_position){
                 ImGui::SetNextWindowPos(ImVec2(15,15),0,ImVec2(0,0));
             }
